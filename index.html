@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Быстрые команды</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      background: #000000;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .ios-tile {
+      border-radius: 20px;
+      padding: 14px;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
+      cursor: pointer;
+    }
+
+    .ios-tile:active {
+      transform: scale(0.96);
+      filter: brightness(0.92);
+    }
+
+    /* iOS Top Notification Banner / Sheet */
+    .ios-banner {
+      background: rgba(38, 38, 42, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      border-radius: 24px;
+      animation: slideDown 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-28px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+</head>
+<body class="min-h-[100dvh] w-full flex items-center justify-center bg-[#000000]">
+
+  <!-- ============ iOS TOP NOTIFICATION / ACTION SHEET OVERLAY ============ -->
+  <div id="ios-banner-wrap" class="hidden fixed inset-x-0 top-3 z-50 flex justify-center px-4 pointer-events-none">
+    <div id="ios-banner-card" class="w-full max-w-[390px] mx-auto ios-banner p-4 pointer-events-auto space-y-3">
+      <!-- Dynamic banner content -->
+    </div>
+  </div>
+
+  <!-- ============ MAIN iOS SHORTCUTS SHELL ============ -->
+  <div class="w-full max-w-[412px] mx-auto min-h-[100dvh] sm:min-h-[760px] sm:max-h-[860px] bg-[#000000] text-white flex flex-col justify-between px-4 pt-5 pb-4 sm:rounded-[34px] sm:border sm:border-white/10 sm:shadow-2xl">
+    <div class="my-auto space-y-4 w-full">
+      <!-- Header -->
+      <div class="flex items-center justify-between">
+        <h1 class="text-[28px] font-extrabold tracking-tight leading-tight">Все быстрые<br/>команды</h1>
+      </div>
+
+      <!-- Search -->
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="shortcut-search" type="text" placeholder="Поиск" class="w-full rounded-2xl pl-10 pr-10 py-2.5 text-sm bg-[#1c1c1e] text-white placeholder-zinc-500 outline-none" />
+        <i data-lucide="mic" class="w-4 h-4 text-zinc-500 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+      </div>
+
+      <!-- 2-Column iOS Shortcuts Grid -->
+      <div id="shortcuts-grid" class="grid grid-cols-2 gap-3 pb-2">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Bottom iOS Tab Bar -->
+    <nav class="pt-2.5 mt-2 border-t border-white/10 grid grid-cols-3 text-center text-[10px] font-medium text-zinc-500 w-full">
+      <div class="flex flex-col items-center gap-1 text-[#0a84ff]">
+        <i data-lucide="layers" class="w-5 h-5"></i>
+        <span>Быстрые команды</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <i data-lucide="clock" class="w-5 h-5"></i>
+        <span>Автоматизация</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        <span>Галерея</span>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const SHORTCUTS = [
+      { id: "combo", title: "combo trick #2 iOS", sub: "", bg: "#8c968b", icon: "monitor" },
+      { id: "ad1k", title: "ad1k panel VIP", sub: "6 📁", bg: "#1c337d", icon: "folder-cog" },
+      { id: "usi_vip", title: "УСИЛИТЕЛЬ VIP 👑", sub: "", bg: "#3a3f47", icon: "settings" },
+      { id: "aliev", title: "SCRIPT SENSI ALIEV 📌", sub: "", bg: "#42464f", icon: "skull" },
+      { id: "shamil", title: "99% Shamil", sub: "", bg: "#6c3663", icon: "sparkles" },
+      { id: "latipov", title: "SCRIPT LATIPOV 🟢", sub: "", bg: "#4a4b4f", icon: "monitor" },
+      { id: "aimbot80", title: "AIMBOT 80% IOS 🩸", sub: "", bg: "#046c56", icon: "footprints" },
+      { id: "zhasik", title: "NEW USI ZHASIK", sub: "", bg: "#7d2c32", icon: "flame" }
+    ];
+
+    const bannerWrap = document.getElementById("ios-banner-wrap");
+    const bannerCard = document.getElementById("ios-banner-card");
+    const grid = document.getElementById("shortcuts-grid");
+    const searchInput = document.getElementById("shortcut-search");
+
+    let activeShortcut = null;
+
+    function showBanner(html) {
+      bannerCard.innerHTML = html;
+      bannerWrap.classList.remove("hidden");
+      if (window.lucide) lucide.createIcons({ nodes: [bannerCard] });
+    }
+
+    function hideBanner() {
+      bannerWrap.classList.add("hidden");
+    }
+
+    // Step 1: Injetar Arquivo -> АКТИВИРОВАТЬ
+    function runShortcutFlow(item) {
+      activeShortcut = item;
+      showBanner(`
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center">
+              <i data-lucide="${item.icon}" class="w-4 h-4 text-white"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Injetar Arquivo</div>
+              <div class="text-[11px] text-zinc-400">${item.title}</div>
+            </div>
+          </div>
+          <span class="text-[10px] text-zinc-400">сейчас</span>
+        </div>
+        <button id="step1-btn" class="w-full py-2.5 rounded-2xl bg-white/15 hover:bg-white/20 text-white text-sm font-bold tracking-wide">
+          АКТИВИРОВАТЬ
+        </button>
+      `);
+
+      document.getElementById("step1-btn").addEventListener("click", step2Banner);
+    }
+
+    // Step 2: ВКЛЮЧИТЬ
+    function step2Banner() {
+      showBanner(`
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center">
+              <i data-lucide="${activeShortcut.icon}" class="w-4 h-4 text-white"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">${activeShortcut.title}</div>
+              <div class="text-[11px] text-zinc-400">Готово к запуску</div>
+            </div>
+          </div>
+          <span class="text-[10px] text-zinc-400">сейчас</span>
+        </div>
+        <button id="step2-btn" class="w-full py-2.5 rounded-2xl bg-white/15 hover:bg-white/20 text-white text-sm font-bold tracking-wide">
+          ВКЛЮЧИТЬ
+        </button>
+      `);
+
+      document.getElementById("step2-btn").addEventListener("click", step3Privacy);
+    }
+
+    // Step 3: Конфиденциальность -> Запретить / Разрешить
+    function step3Privacy() {
+      showBanner(`
+        <div class="text-center space-y-1.5 px-1">
+          <div class="text-xs font-semibold text-zinc-400">Конфиденциальность</div>
+          <div class="text-sm font-bold text-white leading-snug">
+            Разрешить быстрой команде «${activeShortcut.title}» продолжить?
+          </div>
+          <p class="text-[11px] text-zinc-400 leading-snug">
+            При этом быстрая команда «${activeShortcut.title}» может перейти к выбору запуска игры.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button id="priv-deny" class="py-2.5 rounded-2xl bg-white/15 text-white text-sm font-semibold">Запретить</button>
+          <button id="priv-allow" class="py-2.5 rounded-2xl bg-[#0a84ff] text-white text-sm font-bold">Разрешить</button>
+        </div>
+      `);
+
+      document.getElementById("priv-deny").addEventListener("click", hideBanner);
+      document.getElementById("priv-allow").addEventListener("click", step4LastNotification);
+    }
+
+    // Step 4 (LAST NOTIFICATION): Free Fire or Free Fire MAX!
+    function step4LastNotification() {
+      showBanner(`
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">${activeShortcut.title}</div>
+              <div class="text-[11px] text-zinc-300">Выберите игру для запуска</div>
+            </div>
+          </div>
+          <span class="text-[10px] text-zinc-400">сейчас</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <a href="intent://launch#Intent;package=com.dts.freefireth;scheme=freefire;end" target="_top" class="py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold text-center no-underline">
+            Free Fire
+          </a>
+          <a href="intent://launch#Intent;package=com.dts.freefiremax;scheme=freefire;end" target="_top" class="py-2.5 rounded-2xl bg-[#0a84ff] hover:brightness-110 text-white text-xs font-bold text-center no-underline">
+            Free Fire MAX
+          </a>
+        </div>
+      `);
+    }
+
+    function renderGrid() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const filtered = SHORTCUTS.filter(s => !q || s.title.toLowerCase().includes(q));
+      grid.innerHTML = filtered.map(item => `
+        <div data-sc="${item.id}" class="ios-tile" style="background: ${item.bg};">
+          <div class="flex items-center justify-between">
+            <i data-lucide="${item.icon}" class="w-6 h-6 text-white/90"></i>
+            <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
+              <i data-lucide="more-horizontal" class="w-3.5 h-3.5 text-white"></i>
+            </span>
+          </div>
+          <div class="mt-4">
+            <div class="text-[13px] font-bold leading-snug text-white">${item.title}</div>
+            ${item.sub ? `<div class="text-xs text-white/80 mt-0.5">${item.sub}</div>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll("[data-sc]").forEach(tile => {
+        tile.addEventListener("click", () => {
+          const item = SHORTCUTS.find(s => s.id === tile.dataset.sc);
+          if (item) runShortcutFlow(item);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons({ nodes: [grid] });
+    }
+
+    searchInput.addEventListener("input", renderGrid);
+    renderGrid();
+    if (window.lucide) lucide.createIcons();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
